@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Collaborative Canvas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 🧑‍🤝‍🧑 Sidebar showing collaborators -->
+  <div class="sidebar">
+    <h3>Collaborators</h3>
+    <ul id="user-list"></ul>
+  </div>
+
+  <!-- 🎨 Toolbar with room info, copy link, leave room, and tools -->
+  <div class="toolbar">
+    <div style="display:flex;align-items:center;gap:0.8rem;">
+      <h2 id="room-label" style="margin:0;color:#444;">Room: ...</h2>
+
+      <!-- ✨ Buttons beside room name -->
+      <button id="copy-link-btn" style="
+        background:#6c63ff;
+        border:none;
+        color:white;
+        padding:6px 12px;
+        border-radius:6px;
+        font-size:0.9rem;
+        cursor:pointer;
+        transition:all 0.2s ease;
+      ">Copy Link</button>
+
+      <button id="leave-room-btn" style="
+        background:#e63946;
+        border:none;
+        color:white;
+        padding:6px 12px;
+        border-radius:6px;
+        font-size:0.9rem;
+        cursor:pointer;
+        transition:all 0.2s ease;
+      ">Leave Room</button>
+    </div>
+
+    <label>
+      🎨 Color:
+      <input type="color" id="color-picker" value="#000000" />
+    </label>
+
+    <label>
+      🖌️ Size:
+      <input type="range" id="brush-size" min="1" max="30" value="8" />
+      <span id="size-label">8</span>
+    </label>
+
+    <button id="tool-brush" class="active">Brush</button>
+    <button id="tool-eraser">Eraser</button>
+
+    <button id="btn-undo">Undo</button>
+    <button id="btn-redo">Redo</button>
+    <button id="btn-clear">🧹 Clear</button>
+    <button id="btn-save">💾 Save PNG</button>
+
+    <button id="tool-rect">▭ Rect</button>
+    <button id="tool-circle">⚪ Circle</button>
+    <button id="tool-line">／Line</button>
+    <button id="tool-text">🔤 Text</button>
+
+    <span id="ping-badge" style="margin-left:auto;color:lime;">Ping: --</span>
+  </div>
+
+  <!-- 🖼️ Canvas Area -->
+  <div class="canvas-container">
+    <canvas id="drawing-canvas"></canvas>
+    <div id="cursor-overlay"></div>
+  </div>
+
+  <!-- 💬 Status console -->
+  <div id="status-console"></div>
+
+  <!-- ✅ Popup for “Link Copied!” -->
+  <div id="copy-popup" style="
+    display:none;
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:#6c63ff;
+    color:#fff;
+    padding:10px 16px;
+    border-radius:8px;
+    font-weight:bold;
+    box-shadow:0 4px 12px rgba(0,0,0,0.2);
+    z-index:1000;
+    opacity:0;
+    transition:opacity 0.4s ease;
+  ">✅ Link Copied!</div>
+
+  <script src="canvas.js"></script>
+  <script src="websocket.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

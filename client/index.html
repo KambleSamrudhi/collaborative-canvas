@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join a Room | Collaborative Canvas</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      background: linear-gradient(135deg, #8e44ad, #3498db);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      font-family: "Poppins", sans-serif;
+      color: white;
+      margin: 0;
+    }
+
+    .room-container {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 2rem 3rem;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+      width: 350px;
+      backdrop-filter: blur(8px);
+    }
+
+    h1 {
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      text-align: center;
+      margin-bottom: 1rem;
+      outline: none;
+    }
+
+    button {
+      background: #f5b400;
+      color: #111;
+      font-weight: bold;
+      padding: 0.8rem 2rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: #ffd24c;
+    }
+
+    p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="room-container">
+    <h1>🎨 Join or Create a Room</h1>
+    <input id="room-input" placeholder="Enter room name..." />
+    <button id="join-btn">Enter Room</button>
+    <p>Tip: Share the same room name with your friends to collaborate in real time!</p>
+  </div>
+
+  <script>
+    const input = document.getElementById("room-input");
+    const joinBtn = document.getElementById("join-btn");
+
+    function joinRoom() {
+      const roomName = input.value.trim();
+      if (!roomName) {
+        alert("Please enter a room name!");
+        return;
+      }
+      // Redirect to the drawing page
+      window.location.href = `canvas.html?room=${encodeURIComponent(roomName)}`;
+    }
+
+    joinBtn.addEventListener("click", joinRoom);
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") joinRoom();
+    });
+  </script>
+</body>
+</html>
