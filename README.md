@@ -34,8 +34,7 @@ This project is my hands-on answer to those questions.
 
 ---
 
-## 🧩 How It Works (in short)
-
+##  How It Works 
 1. Each user connects to the WebSocket server and joins a room.  
 2. Every drawing action (brush stroke, shape, text, etc.) is serialized into a small JSON object.  
 3. The server updates that room’s shared `history[]` and broadcasts it to all connected clients.  
@@ -46,7 +45,7 @@ Simple, predictable, and surprisingly smooth.
 
 ---
 
-## ⚙️ Setup & Run
+##  Setup & Run
 
 1. **Clone the repo**
    ```bash
